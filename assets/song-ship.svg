@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720">
+  <defs>
+    <linearGradient id="p" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6efdd"/><stop offset="1" stop-color="#e6d7b6"/>
+    </linearGradient>
+    <radialGradient id="v" cx=".5" cy=".42" r=".78">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".38"/><stop offset="1" stop-color="#7a5a2a" stop-opacity=".18"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#p)"/>
+  <rect width="1200" height="720" fill="url(#v)"/>
+  <rect x="26" y="26" width="1148" height="668" fill="none" stroke="#b08a55" stroke-opacity=".55" stroke-width="1.6"/>
+  <rect x="36" y="36" width="1128" height="648" fill="none" stroke="#b08a55" stroke-opacity=".28" stroke-width="1"/>
+
+  <text x="80" y="112" font-family="KaiTi, STKaiti, SimSun, serif" font-size="48" fill="#22302d">南宋海船 · 十三舱</text>
+  <text x="82" y="152" font-family="Songti SC, SimSun, serif" font-size="15" letter-spacing="4" fill="#6a766f">泉 州 湾 后 渚 港 · 1974 年 出 土</text>
+
+  <!-- 船体俯视轮廓 -->
+  <path d="M120 360 C180 216 340 138 600 128 C860 138 1020 216 1080 360 C1020 504 860 582 600 592 C340 582 180 504 120 360 Z"
+        fill="#e2d3b3" stroke="#22302d" stroke-width="3"/>
+
+  <!-- 舱室区：13 舱 -->
+  <rect x="250" y="226" width="700" height="268" rx="14" fill="#f3ead6" stroke="#22302d" stroke-width="2"/>
+  <g stroke="#22302d" stroke-width="1.5" opacity=".85">
+    <line x1="303.8" y1="236" x2="303.8" y2="484"/>
+    <line x1="357.7" y1="236" x2="357.7" y2="484"/>
+    <line x1="411.5" y1="236" x2="411.5" y2="484"/>
+    <line x1="465.4" y1="236" x2="465.4" y2="484"/>
+    <line x1="519.2" y1="236" x2="519.2" y2="484"/>
+    <line x1="573.1" y1="236" x2="573.1" y2="484"/>
+    <line x1="626.9" y1="236" x2="626.9" y2="484"/>
+    <line x1="680.8" y1="236" x2="680.8" y2="484"/>
+    <line x1="734.6" y1="236" x2="734.6" y2="484"/>
+    <line x1="788.5" y1="236" x2="788.5" y2="484"/>
+    <line x1="842.3" y1="236" x2="842.3" y2="484"/>
+    <line x1="896.2" y1="236" x2="896.2" y2="484"/>
+  </g>
+  <g font-family="KaiTi, SimSun, serif" font-size="17" fill="#22302d" text-anchor="middle">
+    <text x="277" y="370">一</text><text x="331" y="370">二</text><text x="385" y="370">三</text><text x="438" y="370">四</text>
+    <text x="492" y="370">五</text><text x="546" y="370">六</text><text x="600" y="370">七</text><text x="654" y="370">八</text>
+    <text x="708" y="370">九</text><text x="761" y="370">十</text><text x="815" y="370">十一</text><text x="869" y="370">十二</text>
+    <text x="923" y="370">十三</text>
+  </g>
+
+  <g font-family="KaiTi, SimSun, serif" font-size="16" fill="#5b6a63">
+    <text x="600" y="196" text-anchor="middle">12 道隔舱板 · 隔出 13 个船舱</text>
+    <path d="M600 204 L600 224" stroke="#5b6a63" stroke-width="1.4"/>
+  </g>
+  <g font-family="KaiTi, SimSun, serif" font-size="16" fill="#5b6a63">
+    <text x="600" y="530" text-anchor="middle">马可·波罗：中国较大的海船会隔成 13 个舱房</text>
+  </g>
+
+  <text x="80" y="686" font-family="Songti SC, SimSun, serif" font-size="13" letter-spacing="2" fill="#7a6a52">1974 年泉州湾后渚港出土南宋海船 · 12 道隔舱板隔成 13 舱</text>
+
+  <g transform="translate(1040,612)">
+    <rect width="56" height="56" rx="5" fill="#b23f2e"/>
+    <text x="28" y="40" font-family="KaiTi, SimSun, serif" font-size="34" fill="#f6efdd" text-anchor="middle">舱</text>
+  </g>
+  <text x="880" y="686" font-family="Songti SC, SimSun, serif" font-size="12" letter-spacing="1" fill="#8a7a5e" opacity=".9" text-anchor="end">AI 生成示意 · 非文物实拍</text>
+</svg>

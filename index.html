@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071214">
+<meta name="description" content="八槽 · 一条战船为什么被切成八格（交互试验版）">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d5560'/%3E%3Crect x='7' y='9' width='4' height='14' fill='%23f2e9d3'/%3E%3Crect x='14' y='9' width='4' height='14' fill='%23f2e9d3'/%3E%3Crect x='21' y='9' width='4' height='14' fill='%23f2e9d3'/%3E%3C/svg%3E">
+<title>八槽 · 一条战船为什么被切成八格</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="bg__glow"></div>
+  <div class="bg__water"></div>
+  <div class="bg__grain"></div>
+</div>
+
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<header class="hud">
+  <div class="hud__brand">
+    <span class="hud__mark">八槽</span>
+    <span class="hud__sub">嘉兴船文化博物馆 · AI 线上展厅 · 试验版</span>
+  </div>
+  <div class="hud__right">
+    <button class="hud__gallery" id="hudGallery">展品图版</button>
+  </div>
+</header>
+
+<main class="fan-track" id="fanTrack">
+  <div class="snaps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <section class="fan-stage" id="fanStage" aria-label="扇面展厅">
+
+    <svg class="fan-ribs" viewBox="0 0 1200 900" aria-hidden="true">
+      <g id="ribGroup" fill="none" stroke="#c9a25e" stroke-linecap="round">
+        <g opacity=".28">
+          <path d="M-188 424 A1000 1000 0 0 1 1388 424"/>
+          <path d="M-94 498 A880 880 0 0 1 1294 498"/>
+          <path d="M1 572 A760 760 0 0 1 1199 572"/>
+        </g>
+        <g opacity=".15" stroke-width="1.4">
+          <line x1="600" y1="420" x2="600" y2="40"/>
+          <line x1="460.5" y1="436" x2="375" y2="66"/>
+          <line x1="739.5" y1="436" x2="825" y2="66"/>
+          <line x1="328.4" y1="483" x2="162" y2="141"/>
+          <line x1="871.6" y1="483" x2="1038" y2="141"/>
+          <line x1="210" y1="558" x2="-29" y2="263"/>
+          <line x1="990" y1="558" x2="1229" y2="263"/>
+          <line x1="111.4" y1="658" x2="-188" y2="424"/>
+          <line x1="1088.6" y1="658" x2="1388" y2="424"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="leaves" id="leaves">
+
+      <!-- ============ 0 封面 ============ -->
+      <article class="leaf leaf--cover" data-i="0">
+        <div class="leaf__inner">
+          <div class="cover">
+            <p class="eyebrow">嘉兴船文化博物馆 · AI 线上展厅</p>
+            <div class="cover__row">
+              <div>
+                <h1 class="cover__title">八槽</h1>
+                <p class="cover__sub">一条战船，为什么被切成八个格子？</p>
+              </div>
+              <span class="cover__num" aria-hidden="true">08</span>
+            </div>
+            <img class="cover__boat" src="assets/boat.svg" alt="八槽战船侧视示意">
+            <div class="cover__foot">
+              <span class="cover__hint">滚轮一格 · 转扇一页</span>
+              <button class="btn" data-gallery="cover">看展品图版</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ 1 起 · 数格子 ============ -->
+      <article class="leaf" data-i="1">
+        <div class="leaf__inner">
+          <header class="lhead">
+            <span class="lhead__kicker">01 · 起</span>
+            <h2 class="lhead__title">数一数，这条船有几个格子？</h2>
+          </header>
+          <p class="ltext">“八槽”就是八个木槽横隔舱，也就是八个水密舱。据载，东晋义熙年间卢循所造“八槽舰”已有八个船舱。</p>
+          <div class="cellbar" role="group" aria-label="八槽示意，点击查看图版">
+            <button class="cell" aria-label="第一舱">一</button>
+            <button class="cell" aria-label="第二舱">二</button>
+            <button class="cell" aria-label="第三舱">三</button>
+            <button class="cell" aria-label="第四舱">四</button>
+            <button class="cell" aria-label="第五舱">五</button>
+            <button class="cell" aria-label="第六舱">六</button>
+            <button class="cell" aria-label="第七舱">七</button>
+            <button class="cell" aria-label="第八舱">八</button>
+          </div>
+          <div class="lfoot">
+            <span class="lnote">悬停点亮 · 点击看八槽图版</span>
+            <button class="btn btn--ghost" data-gallery="eight">八槽图版 →</button>
+          </div>
+          <p class="lsource">来源：嘉兴船文化博物馆相关公众号 / 科普时报</p>
+        </div>
+      </article>
+
+      <!-- ============ 2 承 · 破洞互动 ============ -->
+      <article class="leaf" data-i="2">
+        <div class="leaf__inner">
+          <header class="lhead">
+            <span class="lhead__kicker">02 · 承</span>
+            <h2 class="lhead__title">破了一个洞，会怎样？</h2>
+          </header>
+          <p class="ltext">点任意一格，戳破船底。有隔舱时，<b>水只留在那一格</b>；切到“无隔舱”，整条船会一起进水。</p>
+          <div class="hull__meta"><span>船头</span><span id="hullMeta">俯视示意 · 八个独立舱</span><span>船尾</span></div>
+          <div class="hull" id="hull">
+            <div class="hull__cells">
+              <button class="hcell" aria-label="第一舱，点击戳破"><span class="hcell__no">一</span><i class="hcell__water"></i><span class="hcell__hole"></span></button>
+              <button class="hcell" aria-label="第二舱，点击戳破"><span class="hcell__no">二</span><i class="hcell__water"></i><span class="hcell__hole"></span></button>
+              <button class="hcell" aria-label="第三舱，点击戳破"><span class="hcell__no">三</span><i class="hcell__water"></i><span class="hcell__hole"></span></button>
+              <button class="hcell" aria-label="第四舱，点击戳破"><span class="hcell__no">四</span><i class="hcell__water"></i><span class="hcell__hole"></span></button>
+              <button class="hcell" aria-label="第五舱，点击戳破"><span class="hcell__no">五</span><i class="hcell__water"></i><span class="hcell__hole"></span></button>
+              <button class="hcell" aria-label="第六舱，点击戳破"><span class="hcell__no">六</span><i class="hcell__water"></i><span class="hcell__hole"></span></button>
+              <button class="hcell" aria-label="第七舱，点击戳破"><span class="hcell__no">七</span><i class="hcell__water"></i><span class="hcell__hole"></span></button>
+              <button class="hcell" aria-label="第八舱，点击戳破"><span class="hcell__no">八</span><i class="hcell__water"></i><span class="hcell__hole"></span></button>
+            </div>
+          </div>
+          <div class="hull__status" id="hullStatus" aria-live="polite">点任意一格，戳破船底。</div>
+          <div class="hull__controls">
+            <button class="seg is-on" data-mode="bulkhead">有隔舱</button>
+            <button class="seg" data-mode="none">无隔舱</button>
+            <button class="seg seg--plain" data-reset>复位</button>
+            <button class="btn btn--small" data-gallery="cutaway">看图版</button>
+          </div>
+          <p class="lsource lsource--push">来源：科普时报 / 《中国科学技术史·交通卷》 / 央视（南宋海船）</p>
+        </div>
+      </article>
+
+      <!-- ============ 3 转 · 水密靠什么 ============ -->
+      <article class="leaf" data-i="3">
+        <div class="leaf__inner">
+          <header class="lhead">
+            <span class="lhead__kicker">03 · 转</span>
+            <h2 class="lhead__title">隔开容易，“水密”难。</h2>
+          </header>
+          <p class="ltext">隔舱板要真的挡水，靠的是三样不起眼的东西。点开看看。</p>
+          <div class="mats">
+            <button class="mat" data-gallery="craft" data-item="0">
+              <span class="mat__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 10h14v8h8v12H6z"/><path d="M42 38H28v-8h-8V18h22z"/></svg>
+              </span>
+              <span class="mat__name">榫卯</span>
+              <span class="mat__desc">木板与木板，靠榫卯咬合拼接</span>
+              <span class="mat__more">看图版 →</span>
+            </button>
+            <button class="mat" data-gallery="craft" data-item="1">
+              <span class="mat__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="19" y="6" width="10" height="36" rx="2"/><path d="M6 18h13M29 18h13M6 30h13M29 30h13"/><circle cx="24" cy="14" r="2.6" fill="currentColor" stroke="none"/><circle cx="24" cy="24" r="2.6" fill="currentColor" stroke="none"/><circle cx="24" cy="34" r="2.6" fill="currentColor" stroke="none"/></svg>
+              </span>
+              <span class="mat__name">扁铁 + 钩钉</span>
+              <span class="mat__desc">隔舱板先与船体固定相连</span>
+              <span class="mat__more">看图版 →</span>
+            </button>
+            <button class="mat" data-gallery="craft" data-item="2">
+              <span class="mat__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 30h36"/><path d="M8 38h32"/><path d="M13 20c4-6 8 2 12-4s8 4 12-2"/><path d="M16 11c4-5 8 2 12-3"/></svg>
+              </span>
+              <span class="mat__name">麻丝 · 桐油 · 石灰</span>
+              <span class="mat__desc">配成填料，把缝隙封死</span>
+              <span class="mat__more">看图版 →</span>
+            </button>
+          </div>
+          <p class="lnote">材料不贵，工序却不能省。</p>
+          <p class="lsource lsource--push">来源：科普时报 / 《中国科学技术史·交通卷》</p>
+        </div>
+      </article>
+
+      <!-- ============ 4 合 · 三大发明 ============ -->
+      <article class="leaf" data-i="4">
+        <div class="leaf__inner">
+          <header class="lhead">
+            <span class="lhead__kicker">04 · 合</span>
+            <h2 class="lhead__title">船不怕漏，怕的是没有隔断。</h2>
+          </header>
+          <div class="inv">
+            <div class="inv__item"><span class="inv__era">晋代</span><span class="inv__name">水密隔舱</span></div>
+            <div class="inv__item"><span class="inv__era">汉代</span><span class="inv__name">尾舵</span></div>
+            <div class="inv__item"><span class="inv__era">唐代</span><span class="inv__name">尖底龙骨</span></div>
+          </div>
+          <p class="lnote">馆内资料称：这三项为中国古代造船“三大发明”。（待以展板原文核对）</p>
+          <div class="lfoot">
+            <button class="btn" data-gallery="three">看“三大发明”图版</button>
+            <button class="btn btn--ghost" data-goto="0">回到封面 ↑</button>
+          </div>
+          <p class="lsource">依据：嘉兴船文化博物馆相关公众号 · 科普时报 · 央视 · 《中国科学技术史·交通卷》</p>
+        </div>
+      </article>
+
+    </div>
+
+    <nav class="dots" aria-label="扇页导航">
+      <button class="dot is-on" data-goto="0" aria-label="第1页 封面"><i></i></button>
+      <button class="dot" data-goto="1" aria-label="第2页 起"><i></i></button>
+      <button class="dot" data-goto="2" aria-label="第3页 承"><i></i></button>
+      <button class="dot" data-goto="3" aria-label="第4页 转"><i></i></button>
+      <button class="dot" data-goto="4" aria-label="第5页 合"><i></i></button>
+    </nav>
+    <div class="stage-hint">滚 轮 一 格 · 转 扇 一 页</div>
+
+  </section>
+</main>
+
+<!-- ============ 二级页：图版 ============ -->
+<div class="gallery" id="gallery" aria-hidden="true">
+  <div class="gallery__backdrop" data-close-gallery></div>
+  <div class="gallery__panel" role="dialog" aria-modal="true" aria-label="展品图版">
+    <header class="gallery__bar">
+      <div>
+        <p class="gallery__kicker" id="gKicker"></p>
+        <h2 class="gallery__title" id="gTitle"></h2>
+      </div>
+      <button class="gallery__close" data-close-gallery aria-label="关闭图版">✕</button>
+    </header>
+    <div class="gallery__main">
+      <button class="gallery__nav" id="gPrev" aria-label="上一张">‹</button>
+      <figure class="gallery__fig">
+        <img id="gImg" src="" alt="">
+      </figure>
+      <button class="gallery__nav" id="gNext" aria-label="下一张">›</button>
+    </div>
+    <div class="gallery__foot">
+      <div class="gallery__cap">
+        <p class="gallery__caption" id="gCap"></p>
+        <p class="gallery__meta"><span class="ai-tag">AI 生成示意 · 非文物实拍</span><span id="gSrc"></span></p>
+      </div>
+      <div class="gallery__thumbs" id="gThumbs"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

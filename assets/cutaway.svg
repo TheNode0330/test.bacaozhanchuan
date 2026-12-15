@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720">
+  <defs>
+    <linearGradient id="p" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6efdd"/><stop offset="1" stop-color="#e6d7b6"/>
+    </linearGradient>
+    <radialGradient id="v" cx=".5" cy=".42" r=".78">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".38"/><stop offset="1" stop-color="#7a5a2a" stop-opacity=".18"/>
+    </radialGradient>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#57a3ad"/><stop offset="1" stop-color="#1d5560"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#p)"/>
+  <rect width="1200" height="720" fill="url(#v)"/>
+  <rect x="26" y="26" width="1148" height="668" fill="none" stroke="#b08a55" stroke-opacity=".55" stroke-width="1.6"/>
+  <rect x="36" y="36" width="1128" height="648" fill="none" stroke="#b08a55" stroke-opacity=".28" stroke-width="1"/>
+
+  <text x="80" y="112" font-family="KaiTi, STKaiti, SimSun, serif" font-size="48" fill="#22302d">水密隔舱 · 剖面</text>
+  <text x="82" y="152" font-family="Songti SC, SimSun, serif" font-size="15" letter-spacing="5" fill="#6a766f">破 了 一 个 洞，水 只 进 那 一 格</text>
+
+  <!-- 水波 -->
+  <g stroke="#2f7a88" stroke-opacity=".45" stroke-width="2" fill="none">
+    <path d="M80 634 q36 -12 72 0 t72 0 t72 0 t72 0 t72 0 t72 0 t72 0 t72 0 t72 0 t72 0 t72 0 t72 0"/>
+    <path d="M140 668 q36 -12 72 0 t72 0 t72 0 t72 0 t72 0 t72 0 t72 0 t72 0 t72 0 t72 0 t72 0"/>
+  </g>
+
+  <!-- 船体剖面 -->
+  <path d="M180 452 L1000 452 L1084 424 C1056 510 986 572 910 594 L300 594 C238 582 184 522 180 452 Z"
+        fill="#e8dcc0" stroke="#22302d" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- 八个舱室 -->
+  <g>
+    <rect x="300" y="466" width="78" height="120" fill="#f5eedd" stroke="#22302d" stroke-width="2"/>
+    <rect x="378" y="466" width="78" height="120" fill="#f5eedd" stroke="#22302d" stroke-width="2"/>
+    <rect x="456" y="466" width="78" height="120" fill="#f5eedd" stroke="#22302d" stroke-width="2"/>
+    <rect x="534" y="466" width="78" height="120" fill="#f5eedd" stroke="#22302d" stroke-width="2"/>
+    <rect x="612" y="466" width="78" height="120" fill="#f5eedd" stroke="#22302d" stroke-width="2"/>
+    <rect x="690" y="466" width="78" height="120" fill="#f5eedd" stroke="#22302d" stroke-width="2"/>
+    <rect x="768" y="466" width="78" height="120" fill="#f5eedd" stroke="#22302d" stroke-width="2"/>
+    <rect x="846" y="466" width="78" height="120" fill="#f5eedd" stroke="#22302d" stroke-width="2"/>
+  </g>
+
+  <!-- 第三舱进水 -->
+  <rect x="458" y="520" width="74" height="64" fill="url(#w)"/>
+  <path d="M458 522 q18 -8 37 0 t37 0" stroke="#a9e0e4" stroke-width="2" fill="none" opacity=".85"/>
+
+  <!-- 破洞 -->
+  <g>
+    <path d="M476 590 L494 574 L512 586 L526 576 L534 590 Z" fill="#1a2a2a" opacity=".85"/>
+    <path d="M495 592 L504 606" stroke="#b23f2e" stroke-width="2"/>
+    <text x="552" y="622" font-family="KaiTi, SimSun, serif" font-size="17" fill="#b23f2e">破洞</text>
+    <path d="M544 600 L512 594" stroke="#b23f2e" stroke-width="1.4" fill="none"/>
+  </g>
+
+  <!-- 舱号 -->
+  <g font-family="KaiTi, SimSun, serif" font-size="19" fill="#5b4a2e" text-anchor="middle">
+    <text x="339" y="500">一</text><text x="417" y="500">二</text><text x="495" y="500">三</text><text x="573" y="500">四</text>
+    <text x="651" y="500">五</text><text x="729" y="500">六</text><text x="807" y="500">七</text><text x="885" y="500">八</text>
+  </g>
+
+  <g font-family="KaiTi, SimSun, serif" font-size="16" fill="#5b6a63">
+    <text x="690" y="418">其余各舱仍然干燥</text>
+    <path d="M760 430 L760 462" stroke="#5b6a63" stroke-width="1.4"/>
+  </g>
+
+  <text x="80" y="686" font-family="Songti SC, SimSun, serif" font-size="13" letter-spacing="2" fill="#7a6a52">水密隔舱：隔板把船舱分成互不相通的独立小格</text>
+
+  <g transform="translate(1040,612)">
+    <rect width="56" height="56" rx="5" fill="#b23f2e"/>
+    <text x="28" y="40" font-family="KaiTi, SimSun, serif" font-size="34" fill="#f6efdd" text-anchor="middle">密</text>
+  </g>
+  <text x="880" y="686" font-family="Songti SC, SimSun, serif" font-size="12" letter-spacing="1" fill="#8a7a5e" opacity=".9" text-anchor="end">AI 生成示意 · 非文物实拍</text>
+</svg>
