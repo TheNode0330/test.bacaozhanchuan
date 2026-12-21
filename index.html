@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061017">
+  <title>千帆图鉴 · 嘉兴船文化博物馆 3D 夜航数字展厅</title>
+  <meta name="description" content="《千帆图鉴》3D夜航交互样稿：从一艘白纸折成的小船出发，操控暖黄色小火人登上五条篇章船，点击甲板星火翻阅五大篇章、七十余件舟船图文。">
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body class="is-loading">
+  <canvas id="scene" aria-label="千帆图鉴三维展厅：夜色中的环形水上展廊"></canvas>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <!-- 载入 -->
+  <div class="loading" id="loading" role="status" aria-live="polite">
+    <div class="loading__lantern">
+      <span></span><span></span><span></span>
+    </div>
+    <p class="loading__title">千帆图鉴</p>
+    <p class="loading__text">正在为千帆点灯…</p>
+  </div>
+
+  <!-- 顶部栏（入馆后显示） -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#" id="brandHome" aria-label="回到封面">
+      <span class="brand__seal" aria-hidden="true">舟</span>
+      <span class="brand__text">
+        <strong>千帆图鉴</strong>
+        <small>嘉兴船文化博物馆 · 3D夜航数字展厅</small>
+      </span>
+      <span class="brand__draft">v0.6 折纸船样稿</span>
+    </a>
+    <div class="topbar__right">
+      <div class="lit" aria-live="polite" title="点开一张图片，就点亮一盏灯">
+        <span class="lit__spark" aria-hidden="true"></span>
+        <span class="lit__label">已点亮</span>
+        <strong id="litCount">0</strong>
+        <span class="lit__total">/ 71</span>
+      </div>
+      <button class="btn-return" id="returnHomeBtn" type="button" title="返回龙首大翼号">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5L12 5l8 6.5M6.5 10.5V19h11v-8.5M10 19v-4h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>回主船</span>
+      </button>
+      <button class="btn-game-entry" id="openGameTop" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c3.6 4.4 5.9 7.7 5.9 10.9A5.9 5.9 0 0 1 12 19.6a5.9 5.9 0 0 1-5.9-5.9C6.1 10.5 8.4 7.2 12 2.8Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.3 14.2c.6 1.2 1.6 1.8 2.9 1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>八槽守舱人</span>
+        <em>互动舱</em>
+      </button>
+    </div>
+  </header>
+
+  <!-- 操作提示 -->
+  <div class="hint" id="hint">
+    <span><b>WASD / 方向键</b>沿画面正前方行走</span><i></i>
+    <span><b>拖动 / Q E</b>环视水面</span><i></i>
+    <span><b>点击船上的大火光</b>登船 · 再点甲板小火星阅图鉴</span>
+  </div>
+
+  <!-- 封面 -->
+  <section class="cover" id="cover" aria-labelledby="coverTitle">
+    <div class="cover__glow" aria-hidden="true"></div>
+    <div class="cover__inner">
+      <p class="cover__eyebrow"><span></span>嘉兴船文化博物馆 · 3D夜航数字展厅<span class="cover__version">互动样稿 v0.6</span></p>
+      <div class="cover__titlewrap">
+        <h1 class="cover__title" id="coverTitle"><span>千帆</span><span>图鉴</span></h1>
+        <span class="cover__seal" aria-hidden="true">样<br>稿</span>
+      </div>
+      <p class="cover__subtitle">船，为什么长成了千百种模样？</p>
+      <p class="cover__lead">一艘经典的白纸折船泊在月色与波光之间：两端尖尖翘起，船心折峰挺立。暖黄色的小火人举着火把，就站在纸舱里等你出发。<br>水面五条篇章船各亮一处火光——登上去，再寻甲板上的小火星，翻开五大篇章、七十余件舟船图文。</p>
+      <dl class="cover__stats">
+        <div><dt>1</dt><dd><span>张</span>白纸折成引舟</dd></div>
+        <div><dt>5</dt><dd><span>条</span>篇章船可登临</dd></div>
+        <div><dt>71</dt><dd><span>件</span>舟船图文可点亮</dd></div>
+      </dl>
+      <div class="cover__actions">
+        <button class="btn-primary" id="enterBtn" type="button">
+          <span class="btn-primary__shine" aria-hidden="true"></span>
+          <span>举火把出发</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="btn-ghost-light" id="coverGameBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c3.6 4.4 5.9 7.7 5.9 10.9A5.9 5.9 0 0 1 12 19.6a5.9 5.9 0 0 1-5.9-5.9C6.1 10.5 8.4 7.2 12 2.8Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          先去守舱 · 八槽小游戏
+        </button>
+      </div>
+    </div>
+    <div class="cover__foot">
+      <span class="cover__scroll"><i></i>从白纸小船出发：WASD／方向键沿画面方向在纸面甲板行走 · 点击五条船上的大火光穿梭登船 · 在甲板寻小火星阅图鉴。</span>
+      <span class="cover__credit">文字据馆方导览资料改写 · 图片均为馆内船模与展陈实拍，非历史原舰照片</span>
+    </div>
+  </section>
+
+  <!-- 底部展类导航 -->
+  <section class="hud" id="hud" aria-label="展类导航">
+    <button class="hud__arrow hud__arrow--prev" id="prevBtn" type="button" aria-label="上一类">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="hud__card">
+      <div class="hud__top">
+        <span class="zone-tag" id="hudZone">大翼号 · 龙首主船</span>
+        <span class="hud__count"><strong id="hudIndex">28</strong><span>盏船灯</span></span>
+      </div>
+      <h2 class="hud__title" id="hudTitle">寻访水面上的二十八盏船灯</h2>
+      <p class="hud__blurb" id="hudBlurb"></p>
+      <div class="hud__bottom">
+        <div class="dots" id="dots" role="tablist" aria-label="十四个舟船类别"></div>
+        <span class="hud__keys" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd></span>
+      </div>
+    </div>
+    <button class="hud__arrow hud__arrow--next" id="nextBtn" type="button" aria-label="下一类">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </section>
+
+  <!-- 点击图片后的详情 -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox__backdrop" data-close="lightbox"></div>
+    <div class="lightbox__dialog" role="dialog" aria-modal="true" aria-labelledby="lbName">
+      <button class="lightbox__close" id="lbClose" type="button" aria-label="关闭大图">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="lightbox__stage">
+        <img id="lbImg" alt="" draggable="false">
+        <div class="lightbox__stamp">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 6.5l1.1-2h5.8l1.1 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          馆藏船模实拍 · 非历史原舰照片
+        </div>
+      </div>
+      <aside class="lightbox__info">
+        <div class="lightbox__meta-top">
+          <span class="zone-tag" id="lbZone">华夏舟船</span>
+          <span class="lightbox__counter" id="lbCounter">展品 01 / 28</span>
+        </div>
+        <p class="lightbox__cat" id="lbCat">第一篇章 · 序厅</p>
+        <h2 class="lightbox__name" id="lbName">陶舟</h2>
+        <p class="lightbox__shipmeta" id="lbMeta"></p>
+        <div class="lightbox__rule" aria-hidden="true"><span></span></div>
+        <p class="lightbox__desc" id="lbDesc"></p>
+        <div class="lb-thumbs-wrap">
+          <div class="lb-thumbs-label"><span>本章图鉴</span><em>点缩略图连续翻阅</em></div>
+          <div class="chapter-thumbs" id="lbThumbs" aria-label="本章全部图文"></div>
+        </div>
+        <div class="lightbox__source">
+          <span class="lightbox__source-dot" aria-hidden="true"></span>
+          图片：馆藏船模／展陈实拍档案 · 非历史原舰照片
+        </div>
+        <div class="lightbox__nav">
+          <button type="button" id="lbPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>上一张</span></button>
+          <button type="button" id="lbNext"><span>下一张</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 八槽守舱人：自由戳洞实验 + 30秒堵漏小游戏 -->
+  <div class="game-overlay" id="gameOverlay" aria-hidden="true">
+    <div class="game-bg" aria-hidden="true">
+      <span class="game-bg__glow"></span>
+      <span class="game-bg__waves"></span>
+      <span class="game-bg__grain"></span>
+    </div>
+    <div class="game" id="gameDialog" role="dialog" aria-modal="true" aria-labelledby="gameTitle" tabindex="-1">
+      <button class="game__close" id="gameClose" type="button" aria-label="关闭互动舱，返回展厅">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>返回展厅</span>
+      </button>
+      <header class="game__head">
+        <div class="game__heading">
+          <p class="game__kicker"><span></span>互动舱 · 船腹深处</p>
+          <h2 class="game__title" id="gameTitle">八槽守舱人</h2>
+          <p class="game__lead">一舱破，七舱干。先戳个洞看看隔舱怎样挡水，再在 <strong>30 秒</strong> 内守住整条船。</p>
+        </div>
+        <div class="game__hud" aria-live="polite">
+          <div class="gstat">
+            <span class="gstat__label">时间</span>
+            <div class="gstat__value"><strong id="gTime">0.0</strong><small>s</small></div>
+            <span class="gstat__note">目标 30 秒</span>
+          </div>
+          <div class="gstat">
+            <span class="gstat__label">已补洞</span>
+            <div class="gstat__value"><strong id="gPlug">0</strong><small>个</small></div>
+            <span class="gstat__note">点中破洞即可补上</span>
+          </div>
+          <div class="gstat gstat--flood">
+            <span class="gstat__label">进水舱</span>
+            <div class="gstat__value"><strong id="gFlood">0</strong><small>/ 8</small></div>
+            <span class="gstat__note">满 5 舱则沉船</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="game__deck">
+        <div class="game__boardwrap">
+          <div class="game__compass" aria-hidden="true">
+            <span>船尾</span><i></i><span>船头</span>
+          </div>
+          <div class="hull" id="hull">
+            <div class="hull__wood" aria-hidden="true"></div>
+            <div class="hull__cells" id="gCells" role="group" aria-label="八槽战船八个水密隔舱"></div>
+            <div class="hull__sheen" aria-hidden="true"></div>
+          </div>
+          <div class="game__result" id="gResult" hidden>
+            <div class="game__result-card">
+              <span class="game__result-seal" id="gResultSeal">守</span>
+              <div>
+                <h3 id="gResultTitle">撑住了！</h3>
+                <p id="gResultSub"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="game__console">
+          <div class="game__status" id="gStatus" role="status" aria-live="polite">
+            <span class="game__status-icon" aria-hidden="true"></span>
+            <span id="gStatusText">轻点任意一舱，戳破船底；再点一次，把它补上。</span>
+          </div>
+          <div class="game__controls">
+            <div class="game__free" id="gFreeTools">
+              <div class="seg" role="group" aria-label="隔舱模式">
+                <button type="button" class="seg__btn is-active" data-mode="yes" aria-pressed="true">有隔舱</button>
+                <button type="button" class="seg__btn" data-mode="no" aria-pressed="false">无隔舱</button>
+              </div>
+              <button type="button" class="btn-subtle" id="gFreeReset">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11a7.5 7.5 0 1 1 2.2 5.4M4.5 6.5V11H9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                复位
+              </button>
+            </div>
+            <button type="button" class="btn-game-primary" id="gStart">
+              <span class="btn-primary__shine" aria-hidden="true"></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5l10 6.5-10 6.5z" fill="currentColor"/></svg>
+              <span id="gStartLabel">开始堵漏挑战</span>
+              <small>30 秒</small>
+            </button>
+            <button type="button" class="btn-subtle game__backfree" id="gBackFree" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 11a7.5 7.5 0 1 0-2.2 5.4M19.5 6.5V11H15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              回到戳洞实验
+            </button>
+          </div>
+          <p class="game__hintline" id="gHintline">实验模式：有隔舱时，水只留在那一格；无隔舱时，整条船一起进水。</p>
+        </div>
+      </div>
+
+      <footer class="game__foot">
+        <p>隔舱不是保证永不进水，而是把水关在一格之内，替人争取堵漏的时间。</p>
+        <span>小游戏为原理示意，非史实数据 · 八槽战舰据馆方导览资料</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- 调试／可访问性用的简短屏幕播报 -->
+  <div class="sr-only" id="liveRegion" aria-live="polite"></div>
+  <div class="fire-tip" id="fireTip" aria-hidden="true"></div>
+  <div class="chapter-toast" id="chapterToast" role="status"></div>
+
+  <noscript>
+    <div class="noscript">请启用 JavaScript 以进入《千帆图鉴》3D 展厅。</div>
+  </noscript>
+  <script>
+    window.addEventListener('error', function (e) {
+      var el = document.querySelector('.loading__text');
+      if (el && document.body.classList.contains('is-loading')) el.textContent = '加载提示：' + (e.message || '资源加载异常');
+      var b = document.querySelector('.brand__draft'); if (b) b.textContent = '运行提示：' + (e.message || '脚本异常');
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      var el = document.querySelector('.loading__text');
+      if (el && document.body.classList.contains('is-loading')) el.textContent = '加载提示：' + ((e.reason && e.reason.message) || e.reason || '未知错误');
+      var b = document.querySelector('.brand__draft'); if (b) b.textContent = '运行提示：' + ((e.reason && e.reason.message) || e.reason || '异步异常');
+    });
+  </script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
